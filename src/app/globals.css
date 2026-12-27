@@ -976,9 +976,9 @@ a:focus-visible {
 .venture-showcase__item {
   display: grid;
   min-height: 164px;
-  grid-template-columns: 56px minmax(220px, 0.9fr) minmax(260px, 1.05fr) minmax(210px, 0.55fr);
+  grid-template-columns: 56px minmax(180px, 0.72fr) minmax(240px, 0.95fr) 260px minmax(170px, 0.52fr);
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   border-bottom: 1px solid var(--border-dark);
   transition: background-color 180ms ease;
 }
@@ -1023,6 +1023,50 @@ a:focus-visible {
   align-items: flex-end;
   flex-direction: column;
   gap: 16px;
+}
+
+.venture-showcase__visual {
+  position: relative;
+  width: 260px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 10%);
+  background: var(--surface-dark);
+}
+
+.venture-showcase__visual img {
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: saturate(0.88) contrast(1.04);
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease;
+}
+
+.venture-showcase__item:hover .venture-showcase__visual img {
+  filter: saturate(1) contrast(1.03);
+  transform: scale(1.025);
+}
+
+.venture-showcase__visual--planned {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  color: var(--muted-blue);
+}
+
+.venture-showcase__visual--planned::before {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgb(130 150 217 / 32%);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.venture-showcase__visual--planned span {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .venture-status {
@@ -1093,6 +1137,17 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+@media (min-width: 901px) and (max-width: 1180px) {
+  .venture-showcase__item {
+    grid-template-columns: 44px minmax(160px, 0.7fr) minmax(220px, 1fr) 190px minmax(150px, 0.5fr);
+    gap: 16px;
+  }
+
+  .venture-showcase__visual {
+    width: 190px;
+  }
+}
+
 @media (max-width: 900px) {
   .company-introduction__inner {
     grid-template-columns: 44px minmax(0, 1fr);
@@ -1103,8 +1158,17 @@ a:focus-visible {
   }
 
   .venture-showcase__description,
+  .venture-showcase__visual,
   .venture-showcase__actions {
     grid-column: 2;
+  }
+
+  .venture-showcase__visual {
+    width: min(100%, 420px);
+  }
+
+  .venture-showcase__actions {
+    align-items: flex-start;
   }
 }
 
@@ -1115,6 +1179,10 @@ a:focus-visible {
 
   .venture-showcase__item {
     grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .venture-showcase__visual {
+    width: 100%;
   }
 }
 
@@ -1224,7 +1292,7 @@ a:focus-visible {
 .ecosystem-partner {
   display: grid;
   min-height: 154px;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 44px 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   border-bottom: 1px solid var(--border-dark);
@@ -1234,6 +1302,20 @@ a:focus-visible {
   color: var(--muted-blue);
   font-size: 11px;
   font-weight: 700;
+}
+
+.ecosystem-partner__logo {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 10%);
+  background: var(--surface-dark);
+}
+
+.ecosystem-partner__logo img {
+  object-fit: contain;
+  padding: 5px;
 }
 
 .ecosystem-partner__copy p {
@@ -1313,7 +1395,7 @@ a:focus-visible {
   }
 
   .ecosystem-partner {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: 36px 52px minmax(0, 1fr);
   }
 
   .ecosystem-partner > a {
@@ -1353,8 +1435,12 @@ a:focus-visible {
 
   .ecosystem-partner {
     min-height: 0;
-    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-columns: 32px 52px minmax(0, 1fr);
     padding-block: 28px;
+  }
+
+  .ecosystem-partner > a {
+    grid-column: 3;
   }
 
   .ecosystem-partner__copy h3 {
@@ -1369,6 +1455,1640 @@ a:focus-visible {
 @media (max-width: 380px) {
   .homepage-hero h1 {
     font-size: 44px;
+  }
+}
+
+/* Task 09: philosophy, approach, and future vision */
+.philosophy-section {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background: var(--deep-black);
+}
+
+.philosophy-section__inner {
+  padding-block: 112px 120px;
+}
+
+.philosophy-section__statement {
+  max-width: 980px;
+}
+
+.philosophy-section__statement h2,
+.approach-section__header h2,
+.road-ahead-section__header h2 {
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.philosophy-section__statement h2 span,
+.approach-section__header h2 span,
+.road-ahead-section__header h2 span {
+  color: var(--soft-white);
+  font-weight: 400;
+}
+
+.philosophy-section__principles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 72px;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.philosophy-section__principles article {
+  min-height: 220px;
+  padding: 28px 28px 32px 0;
+  border-right: 1px solid var(--border-dark);
+}
+
+.philosophy-section__principles article:not(:first-child) {
+  padding-left: 28px;
+}
+
+.philosophy-section__principles article:last-child {
+  border-right: 0;
+}
+
+.philosophy-section__principles article > span {
+  color: var(--bright-cobalt);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.philosophy-section__principles h3 {
+  max-width: 220px;
+  margin: 48px 0 12px;
+  color: var(--pure-white);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.philosophy-section__principles p {
+  max-width: 220px;
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.philosophy-section__philosophy {
+  margin: 44px 0 0;
+  color: var(--muted-blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.approach-section {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background: var(--primary-black);
+}
+
+.approach-section__inner {
+  padding-block: 112px 120px;
+}
+
+.approach-section__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.approach-section__header > p:last-child {
+  max-width: 420px;
+  margin: 0 0 6px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.approach-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-dark);
+}
+
+.approach-timeline::before {
+  position: absolute;
+  top: -1px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 1px;
+  background: var(--cobalt-blue);
+  content: "";
+}
+
+.approach-stage {
+  min-height: 310px;
+  padding: 32px 28px 32px 0;
+  border-right: 1px solid var(--border-dark);
+}
+
+.approach-stage:not(:first-child) {
+  padding-left: 28px;
+}
+
+.approach-stage:last-child {
+  border-right: 0;
+}
+
+.approach-stage__number {
+  display: block;
+  margin-bottom: 64px;
+  color: var(--bright-cobalt);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.approach-stage h3 {
+  margin: 0 0 14px;
+  color: var(--pure-white);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.approach-stage p {
+  max-width: 230px;
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.road-ahead-section {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background:
+    linear-gradient(145deg, rgba(49, 91, 255, 0.05), transparent 38%),
+    var(--deep-black);
+}
+
+.road-ahead-section__inner {
+  padding-block: 112px 120px;
+}
+
+.road-ahead-section__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.road-ahead-section__header > p:last-child {
+  max-width: 420px;
+  margin: 0 0 6px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.road-ahead-section__initiatives {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr 1.1fr;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.road-ahead-section__initiatives article {
+  min-height: 300px;
+  padding: 28px 28px 36px 0;
+  border-right: 1px solid var(--border-dark);
+}
+
+.road-ahead-section__initiatives article:not(:first-child) {
+  padding-left: 28px;
+}
+
+.road-ahead-section__initiatives article:last-child {
+  border-right: 0;
+}
+
+.road-ahead-section__meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-blue);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.road-ahead-section__initiatives article > p {
+  margin: 58px 0 10px;
+  color: var(--muted-blue);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.road-ahead-section__initiatives h3 {
+  max-width: 320px;
+  margin: 0 0 16px;
+  color: var(--pure-white);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.road-ahead-section__initiatives article > span {
+  display: block;
+  max-width: 300px;
+  color: var(--soft-white);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.road-ahead-section__closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 44px;
+}
+
+.road-ahead-section__closing p {
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 14px;
+}
+
+.road-ahead-section__closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pure-white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.road-ahead-section__closing a:hover {
+  color: var(--bright-cobalt);
+}
+
+@media (max-width: 900px) {
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner {
+    padding-block: 88px;
+  }
+
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 48px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .philosophy-section__principles article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .philosophy-section__principles article:nth-child(3),
+  .philosophy-section__principles article:nth-child(4) {
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .approach-section__header,
+  .road-ahead-section__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approach-timeline::before {
+    display: none;
+  }
+
+  .approach-stage:nth-child(2) {
+    border-right: 0;
+  }
+
+  .approach-stage:nth-child(3),
+  .approach-stage:nth-child(4) {
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .road-ahead-section__initiatives {
+    grid-template-columns: 1fr;
+  }
+
+  .road-ahead-section__initiatives article,
+  .road-ahead-section__initiatives article:not(:first-child) {
+    min-height: 230px;
+    padding: 28px 0 36px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .road-ahead-section__initiatives article:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner {
+    padding-block: 72px;
+  }
+
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 40px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .philosophy-section__principles article,
+  .philosophy-section__principles article:not(:first-child) {
+    min-height: 0;
+    padding: 24px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .philosophy-section__principles article:last-child {
+    border-bottom: 0;
+  }
+
+  .philosophy-section__principles h3 {
+    margin-top: 28px;
+  }
+
+  .approach-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-stage,
+  .approach-stage:not(:first-child) {
+    min-height: 220px;
+    padding: 28px 0;
+    border-right: 0;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .approach-stage__number {
+    margin-bottom: 42px;
+  }
+
+  .road-ahead-section__closing {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Task 10: closing CTA */
+.closing-cta {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.09), transparent 48%),
+    var(--deep-black);
+}
+
+.closing-cta__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 620px;
+  padding-block: 112px 120px;
+}
+
+.closing-cta h2 {
+  max-width: 980px;
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.closing-cta h2 span {
+  color: var(--bright-cobalt);
+  font-weight: 500;
+}
+
+.closing-cta__inner > p:not(.section-eyebrow) {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: var(--soft-white);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.closing-cta__actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 38px;
+}
+
+.closing-cta__primary,
+.closing-cta__secondary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.closing-cta__primary {
+  padding-inline: 22px;
+  background: var(--cobalt-blue);
+  color: var(--pure-white);
+}
+
+.closing-cta__primary:hover {
+  background: var(--bright-cobalt);
+}
+
+.closing-cta__secondary {
+  color: var(--soft-white);
+}
+
+.closing-cta__secondary:hover {
+  color: var(--bright-cobalt);
+}
+
+.closing-cta__geometry {
+  position: absolute;
+  top: 0;
+  right: 5%;
+  width: 380px;
+  height: 100%;
+  opacity: 0.48;
+}
+
+.closing-cta__geometry span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  border: 1px solid var(--border-dark);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.closing-cta__geometry span:nth-child(2) {
+  width: 190px;
+  height: 190px;
+  border-color: rgba(130, 150, 217, 0.42);
+}
+
+.closing-cta__geometry span:nth-child(3) {
+  width: 90px;
+  height: 90px;
+  border-color: var(--cobalt-blue);
+}
+
+@media (max-width: 900px) {
+  .closing-cta__geometry {
+    right: -70px;
+  }
+}
+
+@media (max-width: 600px) {
+  .closing-cta__inner {
+    min-height: 540px;
+    padding-block: 72px;
+  }
+
+  .closing-cta h2 {
+    font-size: 44px;
+    line-height: 1.02;
+  }
+
+  .closing-cta__inner > p:not(.section-eyebrow) {
+    font-size: 16px;
+  }
+
+  .closing-cta__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .closing-cta__geometry {
+    right: -180px;
+    opacity: 0.28;
+  }
+}
+
+/* Task 10: closing CTA and contact route */
+.closing-cta {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.09), transparent 48%),
+    var(--deep-black);
+}
+
+.closing-cta__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 620px;
+  padding-block: 112px 120px;
+}
+
+.closing-cta h2 {
+  max-width: 980px;
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.closing-cta h2 span {
+  color: var(--bright-cobalt);
+  font-weight: 500;
+}
+
+.closing-cta__inner > p:not(.section-eyebrow) {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: var(--soft-white);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.closing-cta__actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 38px;
+}
+
+.closing-cta__primary,
+.closing-cta__secondary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.closing-cta__primary {
+  padding-inline: 22px;
+  background: var(--cobalt-blue);
+  color: var(--pure-white);
+}
+
+.closing-cta__primary:hover {
+  background: var(--bright-cobalt);
+}
+
+.closing-cta__secondary {
+  color: var(--soft-white);
+}
+
+.closing-cta__secondary:hover {
+  color: var(--bright-cobalt);
+}
+
+.closing-cta__geometry {
+  position: absolute;
+  top: 0;
+  right: 5%;
+  width: 380px;
+  height: 100%;
+  opacity: 0.48;
+}
+
+.closing-cta__geometry span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  border: 1px solid var(--border-dark);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.closing-cta__geometry span:nth-child(2) {
+  width: 190px;
+  height: 190px;
+  border-color: rgba(130, 150, 217, 0.42);
+}
+
+.closing-cta__geometry span:nth-child(3) {
+  width: 90px;
+  height: 90px;
+  border-color: var(--cobalt-blue);
+}
+
+.contact-page {
+  min-height: 760px;
+  background: var(--deep-black);
+}
+
+.contact-page__hero {
+  display: grid;
+  min-height: 460px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  align-items: end;
+  gap: 48px;
+  padding-block: 112px 72px;
+}
+
+.contact-page__hero h1 {
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.contact-page__hero h1 span {
+  color: var(--bright-cobalt);
+  font-weight: 500;
+}
+
+.contact-page__intro {
+  max-width: 420px;
+  padding-bottom: 8px;
+}
+
+.contact-page__intro p {
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.contact-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.contact-categories article {
+  min-height: 230px;
+  padding: 28px 28px 32px 0;
+  border-right: 1px solid var(--border-dark);
+}
+
+.contact-categories article:not(:first-child) {
+  padding-left: 28px;
+}
+
+.contact-categories article:last-child {
+  border-right: 0;
+}
+
+.contact-categories span {
+  color: var(--muted-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.contact-categories h2 {
+  margin: 52px 0 12px;
+  color: var(--pure-white);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.contact-categories p {
+  max-width: 240px;
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.contact-options {
+  padding-block: 88px 112px;
+}
+
+.contact-options > header {
+  margin-bottom: 44px;
+}
+
+.contact-options h2 {
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 44px;
+  line-height: 1.05;
+}
+
+.contact-options__emails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-dark);
+}
+
+.contact-options__emails a,
+.contact-options__phone {
+  display: grid;
+  min-height: 112px;
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--soft-white);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.contact-options__emails a:nth-child(odd) {
+  border-right: 1px solid var(--border-dark);
+  padding-right: 28px;
+}
+
+.contact-options__emails a:nth-child(even) {
+  padding-left: 28px;
+}
+
+.contact-options__emails a:hover,
+.contact-options__phone:hover {
+  color: var(--bright-cobalt);
+  background: rgba(17, 20, 28, 0.48);
+}
+
+.contact-options__emails span,
+.contact-options__phone span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-options__emails small,
+.contact-options__phone small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted-blue);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.contact-options__phone {
+  width: 100%;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .closing-cta__geometry {
+    right: -70px;
+  }
+
+  .contact-page__hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-page__intro {
+    max-width: 520px;
+  }
+
+  .contact-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-categories article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .contact-categories article:nth-child(3),
+  .contact-categories article:nth-child(4) {
+    border-top: 1px solid var(--border-dark);
+  }
+}
+
+@media (max-width: 600px) {
+  .closing-cta__inner {
+    min-height: 540px;
+    padding-block: 72px;
+  }
+
+  .closing-cta h2,
+  .contact-page__hero h1 {
+    font-size: 44px;
+    line-height: 1.02;
+  }
+
+  .closing-cta__inner > p:not(.section-eyebrow) {
+    font-size: 16px;
+  }
+
+  .closing-cta__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .closing-cta__geometry {
+    right: -180px;
+    opacity: 0.28;
+  }
+
+  .contact-page__hero {
+    min-height: 0;
+    padding-block: 72px 56px;
+  }
+
+  .contact-categories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-categories article,
+  .contact-categories article:not(:first-child) {
+    min-height: 0;
+    padding: 24px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .contact-categories article:nth-child(3),
+  .contact-categories article:nth-child(4) {
+    border-top: 0;
+  }
+
+  .contact-categories h2 {
+    margin-top: 28px;
+  }
+
+  .contact-options {
+    padding-block: 72px;
+  }
+
+  .contact-options h2 {
+    font-size: 36px;
+  }
+
+  .contact-options__emails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-options__emails a:nth-child(odd),
+  .contact-options__emails a:nth-child(even) {
+    padding-inline: 0;
+    border-right: 0;
+  }
+}
+
+/* Task 11: full homepage visual transformation */
+.homepage-reveal {
+  overflow: clip;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(49, 91, 255, 0.055), transparent 32%),
+    var(--deep-black);
+}
+
+.homepage-hero {
+  min-height: min(840px, calc(100svh - 78px));
+}
+
+.homepage-hero::after {
+  position: absolute;
+  right: 5.5%;
+  bottom: 7%;
+  width: 38%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(130, 150, 217, 0.44), transparent);
+  content: "";
+}
+
+.homepage-hero h1 {
+  text-wrap: balance;
+}
+
+.homepage-hero__visual {
+  filter: drop-shadow(0 32px 60px rgba(49, 91, 255, 0.08));
+}
+
+.hero-venture-network {
+  transform: scale(1.04);
+}
+
+.company-introduction {
+  position: relative;
+  background: var(--surface-dark);
+}
+
+.company-introduction::after {
+  position: absolute;
+  right: 3%;
+  bottom: -5%;
+  color: rgba(231, 233, 239, 0.018);
+  content: "UH";
+  font-size: 260px;
+  font-weight: 800;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+.company-introduction__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 660px;
+}
+
+.company-introduction h2 {
+  max-width: 800px;
+  font-size: 68px;
+}
+
+.company-introduction__lead {
+  max-width: 720px;
+  font-size: 22px;
+}
+
+.venture-showcase {
+  background:
+    linear-gradient(180deg, rgba(17, 20, 28, 0.94), var(--deep-black) 78%),
+    var(--deep-black);
+}
+
+.venture-showcase__inner {
+  padding-block: 128px 132px;
+}
+
+.venture-showcase__header h2 {
+  max-width: 860px;
+  font-size: 72px;
+}
+
+.venture-showcase__item {
+  position: relative;
+  min-height: 188px;
+  overflow: hidden;
+}
+
+.venture-showcase__item::before {
+  position: absolute;
+  right: 18%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(130, 150, 217, 0.12);
+  content: "";
+  transform: rotate(45deg) scale(0.72);
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.venture-showcase__item[data-status="operating"]::before {
+  border-color: rgba(82, 118, 255, 0.42);
+}
+
+.venture-showcase__item:hover::before {
+  border-color: rgba(82, 118, 255, 0.72);
+  transform: rotate(45deg) scale(0.86);
+}
+
+.venture-showcase__identity h3 {
+  font-size: 32px;
+}
+
+.venture-showcase__item[data-status="upcoming"] {
+  opacity: 0.72;
+}
+
+.ecosystem-section {
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.055), transparent 44%),
+    var(--primary-black);
+}
+
+.ecosystem-section__header h2 {
+  font-size: 72px;
+}
+
+.ecosystem-constellation {
+  min-height: 600px;
+}
+
+.ecosystem-constellation__center {
+  width: 260px;
+  height: 260px;
+  border-color: rgba(82, 118, 255, 0.44);
+  box-shadow: 0 0 72px rgba(49, 91, 255, 0.06);
+}
+
+.ecosystem-constellation__center strong {
+  font-size: 36px;
+}
+
+.ecosystem-partner {
+  min-height: 168px;
+  transition: background-color 180ms ease;
+}
+
+.ecosystem-partner:hover {
+  background: rgba(17, 20, 28, 0.58);
+}
+
+.philosophy-section {
+  background: var(--surface-dark);
+}
+
+.philosophy-section__inner {
+  min-height: 760px;
+  padding-block: 128px;
+}
+
+.philosophy-section__statement h2,
+.approach-section__header h2,
+.road-ahead-section__header h2 {
+  font-size: 72px;
+}
+
+.philosophy-section__statement {
+  max-width: 1060px;
+}
+
+.philosophy-section__principles {
+  border-top: 0;
+  border-bottom: 0;
+  gap: 1px;
+  background: var(--border-dark);
+}
+
+.philosophy-section__principles article {
+  min-height: 250px;
+  background: var(--surface-dark);
+  border-right: 0;
+}
+
+.philosophy-section__principles article:hover {
+  background: var(--primary-black);
+}
+
+.approach-section {
+  background:
+    linear-gradient(180deg, var(--deep-black), rgba(17, 20, 28, 0.82)),
+    var(--deep-black);
+}
+
+.approach-section__inner {
+  padding-block: 128px;
+}
+
+.approach-timeline {
+  border-top-width: 1px;
+}
+
+.approach-stage {
+  min-height: 340px;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.approach-stage:hover {
+  background: rgba(49, 91, 255, 0.025);
+}
+
+.approach-stage h3 {
+  font-size: 34px;
+}
+
+.road-ahead-section {
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.07), transparent 46%),
+    var(--primary-black);
+}
+
+.road-ahead-section__inner {
+  padding-block: 128px 132px;
+}
+
+.road-ahead-section__initiatives {
+  min-height: 330px;
+}
+
+.road-ahead-section__initiatives article {
+  position: relative;
+  min-height: 330px;
+  background: rgba(17, 20, 28, 0.26);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.road-ahead-section__initiatives article:hover {
+  background: rgba(17, 20, 28, 0.78);
+  transform: translateY(-4px);
+}
+
+.closing-cta {
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(49, 91, 255, 0.11), transparent 34%),
+    var(--deep-black);
+}
+
+.closing-cta h2 {
+  font-size: 88px;
+}
+
+@media (min-width: 1440px) {
+  .closing-cta h2 {
+    font-size: 96px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 56px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 900px) {
+  .homepage-hero {
+    min-height: 780px;
+  }
+
+  .company-introduction__inner,
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner,
+  .ecosystem-section__inner,
+  .closing-cta__inner {
+    padding-block: 88px;
+  }
+
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 48px;
+  }
+
+  .venture-showcase__inner {
+    padding-block: 96px;
+  }
+
+  .ecosystem-constellation {
+    min-height: 540px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 168px;
+    height: 168px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approach-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .road-ahead-section__initiatives {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-hero {
+    min-height: 720px;
+  }
+
+  .company-introduction__inner,
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner,
+  .ecosystem-section__inner,
+  .closing-cta__inner {
+    padding-block: 72px;
+  }
+
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 40px;
+  }
+
+  .venture-showcase__inner {
+    padding-block: 72px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 150px;
+    height: 150px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .philosophy-section__principles article,
+  .philosophy-section__principles article:not(:first-child) {
+    min-height: 180px;
+  }
+
+  .approach-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road-ahead-section__initiatives article,
+  .road-ahead-section__initiatives article:not(:first-child) {
+    min-height: 220px;
+  }
+
+  .closing-cta h2 {
+    font-size: 44px;
+  }
+}
+
+/* Task 11: full homepage visual transformation */
+.homepage-reveal {
+  position: relative;
+  overflow: clip;
+}
+
+.homepage-hero {
+  min-height: min(860px, calc(100svh - 78px));
+}
+
+.homepage-hero::after {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 34%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(130, 150, 217, 0.38), transparent);
+  content: "";
+}
+
+.homepage-hero h1 {
+  font-size: 96px;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.homepage-hero__visual {
+  filter: drop-shadow(0 38px 76px rgba(49, 91, 255, 0.09));
+}
+
+.hero-venture-network {
+  transform: scale(1.08);
+}
+
+.company-introduction {
+  position: relative;
+  background:
+    linear-gradient(120deg, rgba(49, 91, 255, 0.035), transparent 36%),
+    var(--surface-dark);
+}
+
+.company-introduction::after {
+  position: absolute;
+  right: 2.5%;
+  bottom: -8%;
+  color: rgba(231, 233, 239, 0.018);
+  content: "UH";
+  font-size: 280px;
+  font-weight: 800;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+.company-introduction__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 680px;
+}
+
+.company-introduction h2 {
+  max-width: 800px;
+  font-size: 68px;
+}
+
+.company-introduction__lead {
+  max-width: 710px;
+  font-size: 22px;
+}
+
+.venture-showcase {
+  background:
+    linear-gradient(180deg, rgba(17, 20, 28, 0.96), var(--deep-black) 78%),
+    var(--deep-black);
+}
+
+.venture-showcase__inner {
+  padding-block: 128px 132px;
+}
+
+.venture-showcase__header h2 {
+  max-width: 860px;
+  font-size: 72px;
+}
+
+.venture-showcase__item {
+  position: relative;
+  min-height: 188px;
+  overflow: hidden;
+}
+
+.venture-showcase__item::before {
+  position: absolute;
+  right: 16%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(130, 150, 217, 0.12);
+  content: "";
+  transform: rotate(45deg) scale(0.72);
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.venture-showcase__item[data-status="operating"]::before {
+  border-color: rgba(82, 118, 255, 0.42);
+}
+
+.venture-showcase__item:hover::before {
+  border-color: rgba(82, 118, 255, 0.72);
+  transform: rotate(45deg) scale(0.86);
+}
+
+.venture-showcase__identity h3 {
+  font-size: 32px;
+}
+
+.venture-showcase__item[data-status="upcoming"] {
+  opacity: 0.72;
+}
+
+.ecosystem-section {
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.055), transparent 44%),
+    var(--primary-black);
+}
+
+.ecosystem-section__header h2 {
+  font-size: 72px;
+}
+
+.ecosystem-constellation {
+  min-height: 600px;
+}
+
+.ecosystem-constellation__center {
+  width: 260px;
+  height: 260px;
+  border-color: rgba(82, 118, 255, 0.44);
+  box-shadow: 0 0 72px rgba(49, 91, 255, 0.06);
+}
+
+.ecosystem-constellation__center strong {
+  font-size: 36px;
+}
+
+.ecosystem-partner {
+  min-height: 168px;
+  transition: background-color 180ms ease;
+}
+
+.ecosystem-partner:hover {
+  background: rgba(17, 20, 28, 0.58);
+}
+
+.philosophy-section {
+  background: var(--surface-dark);
+}
+
+.philosophy-section__inner {
+  min-height: 760px;
+  padding-block: 128px;
+}
+
+.philosophy-section__statement h2,
+.approach-section__header h2,
+.road-ahead-section__header h2 {
+  font-size: 72px;
+}
+
+.philosophy-section__statement {
+  max-width: 1060px;
+}
+
+.philosophy-section__principles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 0;
+  border-bottom: 0;
+  background: var(--border-dark);
+}
+
+.philosophy-section__principles article {
+  min-height: 250px;
+  background: var(--surface-dark);
+  border-right: 0;
+}
+
+.philosophy-section__principles article:hover {
+  background: var(--primary-black);
+}
+
+.approach-section {
+  background:
+    linear-gradient(180deg, var(--deep-black), rgba(17, 20, 28, 0.82)),
+    var(--deep-black);
+}
+
+.approach-section__inner {
+  padding-block: 128px;
+}
+
+.approach-timeline {
+  border-top-width: 1px;
+}
+
+.approach-stage {
+  min-height: 340px;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.approach-stage:hover {
+  background: rgba(49, 91, 255, 0.025);
+}
+
+.approach-stage h3 {
+  font-size: 34px;
+}
+
+.road-ahead-section {
+  background:
+    linear-gradient(135deg, rgba(49, 91, 255, 0.07), transparent 46%),
+    var(--primary-black);
+}
+
+.road-ahead-section__inner {
+  padding-block: 128px 132px;
+}
+
+.road-ahead-section__initiatives {
+  min-height: 330px;
+}
+
+.road-ahead-section__initiatives article {
+  position: relative;
+  min-height: 330px;
+  background: rgba(17, 20, 28, 0.26);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.road-ahead-section__initiatives article:hover {
+  background: rgba(17, 20, 28, 0.78);
+  transform: translateY(-4px);
+}
+
+.closing-cta {
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(49, 91, 255, 0.11), transparent 34%),
+    var(--deep-black);
+}
+
+.closing-cta h2 {
+  font-size: 88px;
+}
+
+@media (min-width: 1440px) {
+  .closing-cta h2 {
+    font-size: 96px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 900px) {
+  .homepage-hero {
+    min-height: 780px;
+  }
+
+  .company-introduction__inner,
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner,
+  .ecosystem-section__inner,
+  .closing-cta__inner {
+    padding-block: 88px;
+  }
+
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2 {
+    font-size: 48px;
+  }
+
+  .venture-showcase__inner {
+    padding-block: 96px;
+  }
+
+  .ecosystem-constellation {
+    min-height: 540px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 168px;
+    height: 168px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approach-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .road-ahead-section__initiatives {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-hero {
+    min-height: 720px;
+  }
+
+  .company-introduction__inner,
+  .philosophy-section__inner,
+  .approach-section__inner,
+  .road-ahead-section__inner,
+  .ecosystem-section__inner,
+  .closing-cta__inner {
+    padding-block: 72px;
+  }
+
+  .company-introduction h2,
+  .venture-showcase__header h2,
+  .ecosystem-section__header h2,
+  .philosophy-section__statement h2,
+  .approach-section__header h2,
+  .road-ahead-section__header h2,
+  .closing-cta h2 {
+    font-size: 40px;
+  }
+
+  .venture-showcase__inner {
+    padding-block: 72px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 150px;
+    height: 150px;
+  }
+
+  .philosophy-section__principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .philosophy-section__principles article,
+  .philosophy-section__principles article:not(:first-child) {
+    min-height: 180px;
+  }
+
+  .approach-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road-ahead-section__initiatives article,
+  .road-ahead-section__initiatives article:not(:first-child) {
+    min-height: 220px;
   }
 }
 

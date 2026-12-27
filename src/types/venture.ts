@@ -8,5 +8,6 @@ export type Venture = {
   category: string;
   status: VentureStatus;
   website?: string;
+  image?: string;
   displayOrder: number;
 };

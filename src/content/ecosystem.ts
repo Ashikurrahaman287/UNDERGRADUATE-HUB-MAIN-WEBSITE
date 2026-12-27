@@ -4,6 +4,7 @@ export type EcosystemPartner = {
   role: string;
   description: string;
   website: string;
+  logo?: string;
   displayOrder: number;
 };
 
@@ -15,6 +16,7 @@ export const ecosystemPartners: EcosystemPartner[] = [
     description:
       "Contributes software engineering, digital product development, and technical execution.",
     website: "https://spudblocks.com/",
+    logo: "/Ecosystem/spudblocks..png",
     displayOrder: 1,
   },
   {
@@ -24,6 +26,7 @@ export const ecosystemPartners: EcosystemPartner[] = [
     description:
       "Explores AI and emerging technologies through product research, SaaS, tools, and innovation.",
     website: "https://saga-lab.spudblocks.com/",
+    logo: "/Ecosystem/saga-logo.png",
     displayOrder: 2,
   },
   {
@@ -33,6 +36,7 @@ export const ecosystemPartners: EcosystemPartner[] = [
     description:
       "Invests in and maintains investments while providing financial backing and strategic support.",
     website: "https://agt-venture.spudblocks.com/",
+    logo: "/Ecosystem/AGT Venture.png",
     displayOrder: 3,
   },
 ];

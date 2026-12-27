@@ -9,6 +9,7 @@ export const ventures: Venture[] = [
     category: "Education & Books",
     status: "operating",
     website: "https://library.undergraduatehub.com/",
+    image: "/Ventures/Library/library.undergraduatehub.com-2026-12-27-1245.webp",
     displayOrder: 1,
   },
   {
@@ -19,6 +20,7 @@ export const ventures: Venture[] = [
     category: "Publishing",
     status: "operating",
     website: "https://journal.undergraduatehub.com/",
+    image: "/Ventures/Journal/journal.undergraduatehub.com-2026-12-27-1246.webp",
     displayOrder: 2,
   },
   {
@@ -29,6 +31,7 @@ export const ventures: Venture[] = [
     category: "Education Technology",
     status: "operating",
     website: "https://cover-gen.undergraduatehub.com/",
+    image: "/Ventures/Cover-Studio/cover-gen.undergraduatehub.com-2026-12-27-1251.webp",
     displayOrder: 3,
   },
   {
@@ -39,6 +42,7 @@ export const ventures: Venture[] = [
     category: "Gaming & Entertainment",
     status: "in-development",
     website: "https://e-sports.undergraduatehub.com/",
+    image: "/Ventures/E-Sports/e-sports.undergraduatehub.com-2026-12-27-1253.webp",
     displayOrder: 4,
   },
   {

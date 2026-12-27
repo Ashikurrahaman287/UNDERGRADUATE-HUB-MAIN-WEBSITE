@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ventures } from "@/content/ventures";
@@ -44,6 +45,20 @@ export function VentureShowcase() {
               <p className="venture-showcase__description">
                 {venture.description}
               </p>
+              {venture.image ? (
+                <div className="venture-showcase__visual">
+                  <Image
+                    src={venture.image}
+                    alt={`${venture.name} platform preview`}
+                    fill
+                    sizes="(max-width: 900px) 48vw, 260px"
+                  />
+                </div>
+              ) : (
+                <div className="venture-showcase__visual venture-showcase__visual--planned" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                </div>
+              )}
               <div className="venture-showcase__actions">
                 <span className="venture-status">
                   <i aria-hidden="true" />

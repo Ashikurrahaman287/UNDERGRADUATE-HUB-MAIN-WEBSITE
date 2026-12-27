@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ecosystemPartners } from "@/content/ecosystem";
 
@@ -35,6 +36,16 @@ export function EcosystemSection() {
                 <div className="ecosystem-partner__index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </div>
+                {partner.logo ? (
+                  <div className="ecosystem-partner__logo">
+                    <Image
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      fill
+                      sizes="52px"
+                    />
+                  </div>
+                ) : null}
                 <div className="ecosystem-partner__copy">
                   <p>{partner.role}</p>
                   <h3>{partner.name}</h3>
