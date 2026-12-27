@@ -674,6 +674,18 @@ a:focus-visible {
   }
 }
 
+@media (max-width: 1100px) {
+  .company-introduction__inner {
+    grid-template-columns: 44px minmax(0, 1.12fr) minmax(240px, 0.88fr);
+    gap: 28px;
+  }
+
+  .venture-showcase__item {
+    grid-template-columns: 44px minmax(180px, 0.85fr) minmax(220px, 1fr) minmax(180px, 0.55fr);
+    gap: 22px;
+  }
+}
+
 @media (max-width: 900px) {
   .homepage-hero {
     width: min(calc(100% - 56px), 760px);
@@ -694,6 +706,41 @@ a:focus-visible {
   .homepage-hero__visual {
     width: min(100%, 590px);
     justify-self: center;
+  }
+
+  .company-introduction__inner {
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 88px;
+  }
+
+  .company-introduction__detail {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .venture-showcase__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venture-showcase__header > p {
+    max-width: 520px;
+  }
+
+  .venture-showcase__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .venture-showcase__description {
+    grid-column: 2;
+  }
+
+  .venture-showcase__actions {
+    grid-column: 2 / -1;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 0 0 28px;
   }
 }
 
@@ -739,6 +786,583 @@ a:focus-visible {
 
   .hero-venture-network__labels {
     display: none;
+  }
+
+  .company-introduction__inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: 72px;
+  }
+
+  .company-introduction__index {
+    display: none;
+  }
+
+  .company-introduction h2,
+  .venture-showcase h2 {
+    font-size: 40px;
+  }
+
+  .company-introduction__lead {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+
+  .company-introduction__detail {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .venture-showcase__inner {
+    padding-block: 72px 88px;
+  }
+
+  .venture-showcase__header {
+    margin-bottom: 48px;
+  }
+
+  .venture-showcase__item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 18px;
+    min-height: 0;
+    padding-block: 32px;
+  }
+
+  .venture-showcase__number {
+    align-self: start;
+  }
+
+  .venture-showcase__identity h3 {
+    font-size: 24px;
+  }
+
+  .venture-showcase__description {
+    grid-column: 2;
+  }
+
+  .venture-showcase__actions {
+    grid-column: 2;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .venture-showcase__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.company-introduction {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background: var(--primary-black);
+}
+
+.company-introduction__inner {
+  display: grid;
+  min-height: 620px;
+  grid-template-columns: 56px minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  align-items: center;
+  gap: 48px;
+  padding-block: 104px;
+}
+
+.company-introduction__index {
+  align-self: start;
+  margin-top: 8px;
+  color: var(--muted-blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: var(--muted-blue);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.section-eyebrow::before {
+  width: 28px;
+  height: 1px;
+  background: var(--cobalt-blue);
+  content: "";
+}
+
+.company-introduction h2,
+.venture-showcase h2 {
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.company-introduction h2 span,
+.venture-showcase h2 span {
+  color: var(--soft-white);
+  font-weight: 400;
+}
+
+.company-introduction__lead {
+  max-width: 670px;
+  margin: 34px 0 0;
+  color: var(--soft-white);
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.company-introduction__detail {
+  align-self: end;
+  max-width: 420px;
+  padding-bottom: 14px;
+}
+
+.company-introduction__detail p {
+  margin: 0 0 18px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.section-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--pure-white);
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.section-text-link:hover {
+  color: var(--bright-cobalt);
+}
+
+.venture-showcase {
+  background: var(--deep-black);
+  border-top: 1px solid rgb(231 233 239 / 8%);
+}
+
+.venture-showcase__inner {
+  padding-block: 112px 120px;
+}
+
+.venture-showcase__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.venture-showcase__header > p {
+  max-width: 360px;
+  margin: 0 0 6px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.venture-showcase__list {
+  border-top: 1px solid var(--border-dark);
+}
+
+.venture-showcase__item {
+  display: grid;
+  min-height: 164px;
+  grid-template-columns: 56px minmax(220px, 0.9fr) minmax(260px, 1.05fr) minmax(210px, 0.55fr);
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid var(--border-dark);
+  transition: background-color 180ms ease;
+}
+
+.venture-showcase__item:hover {
+  background: rgb(17 20 28 / 48%);
+}
+
+.venture-showcase__number {
+  color: var(--muted-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.venture-showcase__identity p {
+  margin: 0 0 8px;
+  color: var(--muted-blue);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.venture-showcase__identity h3 {
+  max-width: 380px;
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.venture-showcase__description {
+  max-width: 430px;
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.venture-showcase__actions {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.venture-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft-white);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.venture-status i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--muted-blue);
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+.venture-showcase__item[data-status="operating"] .venture-status i {
+  border-color: var(--bright-cobalt);
+  background: var(--bright-cobalt);
+}
+
+.venture-showcase__item[data-status="in-development"] .venture-status i {
+  border-color: var(--soft-white);
+  background: transparent;
+}
+
+.venture-showcase__item[data-status="upcoming"] .venture-status i {
+  border-color: var(--muted-blue);
+  background: transparent;
+  opacity: 0.62;
+}
+
+.venture-showcase__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft-white);
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.venture-showcase__link:hover {
+  color: var(--bright-cobalt);
+}
+
+.venture-showcase__planned {
+  color: var(--muted-blue);
+  font-size: 12px;
+}
+
+.venture-showcase__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 44px;
+}
+
+.venture-showcase__footer > p {
+  margin: 0;
+  color: var(--muted-blue);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .company-introduction__inner {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .venture-showcase__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .venture-showcase__description,
+  .venture-showcase__actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-introduction__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venture-showcase__item {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+}
+
+.ecosystem-section {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background: var(--primary-black);
+}
+
+.ecosystem-section__inner {
+  padding-block: 112px 120px;
+}
+
+.ecosystem-section__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.ecosystem-section__header h2 {
+  margin: 0;
+  color: var(--pure-white);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ecosystem-section__header h2 span {
+  color: var(--soft-white);
+  font-weight: 400;
+}
+
+.ecosystem-section__header > p {
+  max-width: 390px;
+  margin: 0 0 6px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.ecosystem-constellation {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
+  gap: 56px;
+  align-items: center;
+  min-height: 560px;
+  padding: 48px 0;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.ecosystem-constellation::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(32.5% - 1px);
+  width: 1px;
+  background: var(--border-dark);
+  content: "";
+}
+
+.ecosystem-constellation__center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 220px;
+  height: 220px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  justify-self: center;
+  border: 1px solid var(--border-dark);
+  color: var(--pure-white);
+  text-align: center;
+  transform: rotate(45deg);
+}
+
+.ecosystem-constellation__center > * {
+  transform: rotate(-45deg);
+}
+
+.ecosystem-constellation__center span {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ecosystem-constellation__center strong {
+  margin: 2px 0;
+  color: var(--bright-cobalt);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.ecosystem-constellation__center small {
+  color: var(--muted-blue);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.ecosystem-constellation__partners {
+  border-top: 1px solid var(--border-dark);
+}
+
+.ecosystem-partner {
+  display: grid;
+  min-height: 154px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.ecosystem-partner__index {
+  color: var(--muted-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ecosystem-partner__copy p {
+  margin: 0 0 8px;
+  color: var(--muted-blue);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ecosystem-partner__copy h3 {
+  margin: 0 0 7px;
+  color: var(--pure-white);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ecosystem-partner__copy span {
+  display: block;
+  max-width: 460px;
+  color: var(--soft-white);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ecosystem-partner > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft-white);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.ecosystem-partner > a:hover {
+  color: var(--bright-cobalt);
+}
+
+.ecosystem-section__relationship {
+  margin: 36px 0 0;
+  color: var(--muted-blue);
+  font-size: 12px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .ecosystem-section__header h2 {
+    font-size: 48px;
+  }
+
+  .ecosystem-section__header h2 span {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 900px) {
+  .ecosystem-section__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ecosystem-constellation {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .ecosystem-constellation::before {
+    left: 180px;
+  }
+
+  .ecosystem-constellation__center {
+    width: 168px;
+    height: 168px;
+  }
+
+  .ecosystem-partner {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .ecosystem-partner > a {
+    grid-column: 2;
+    margin: 4px 0 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ecosystem-section__inner {
+    padding-block: 72px 88px;
+  }
+
+  .ecosystem-section__header {
+    margin-bottom: 48px;
+  }
+
+  .ecosystem-section__header h2 {
+    font-size: 40px;
+  }
+
+  .ecosystem-constellation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    min-height: 0;
+    padding: 36px 0;
+  }
+
+  .ecosystem-constellation::before {
+    display: none;
+  }
+
+  .ecosystem-constellation__center {
+    width: 150px;
+    height: 150px;
+  }
+
+  .ecosystem-partner {
+    min-height: 0;
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding-block: 28px;
+  }
+
+  .ecosystem-partner__copy h3 {
+    font-size: 21px;
+  }
+
+  .ecosystem-section__relationship {
+    text-align: left;
   }
 }
 
