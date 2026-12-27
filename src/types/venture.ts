@@ -9,5 +9,7 @@ export type Venture = {
   status: VentureStatus;
   website?: string;
   image?: string;
+  logo?: string;
+  facts?: string[];
   displayOrder: number;
 };

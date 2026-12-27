@@ -3892,3 +3892,282 @@ body {
     font-size: 40px;
   }
 }
+
+/* Ventures page */
+.ventures-hero {
+  position: relative;
+  display: grid;
+  min-height: min(720px, calc(100svh - 78px));
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.82fr);
+  align-items: center;
+  gap: 48px;
+  padding-block: 72px 88px;
+}
+
+.ventures-hero__copy { max-width: 720px; }
+.ventures-hero__eyebrow {
+  margin: 0 0 24px;
+  color: var(--muted-blue);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ventures-hero h1 {
+  margin: 0;
+  font-size: 88px;
+  line-height: 0.94;
+  font-weight: 600;
+}
+.ventures-hero h1 span { color: var(--bright-cobalt); font-weight: 500; }
+.ventures-hero__copy > p:last-child {
+  max-width: 610px;
+  margin: 30px 0 0;
+  color: var(--soft-white);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.ventures-hero__network {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 8%);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(49 91 255 / 16%), transparent 42%),
+    var(--deep-black);
+}
+.ventures-hero__hub {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 150px;
+  height: 150px;
+  place-items: center;
+  border: 1px solid var(--cobalt-blue);
+  background: var(--primary-black);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 28px 80px rgb(49 91 255 / 16%);
+}
+.ventures-hero__hub span,
+.ventures-hero__hub small { transform: rotate(-45deg); }
+.ventures-hero__hub span { font-size: 32px; font-weight: 800; }
+.ventures-hero__hub small { position: absolute; bottom: 18px; color: var(--muted-blue); font-size: 9px; text-transform: uppercase; }
+.ventures-hero__node {
+  position: absolute;
+  z-index: 4;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 14%);
+  background: var(--surface-dark);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 38%);
+}
+.ventures-hero__node img { object-fit: contain; padding: 12px; }
+.ventures-hero__node--library { top: 42px; left: 46px; }
+.ventures-hero__node--journal { top: 62px; right: 36px; }
+.ventures-hero__node--cover { bottom: 38px; left: 50%; transform: translateX(-50%); }
+.ventures-hero__line {
+  position: absolute;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(82 118 255 / 12%), var(--cobalt-blue), rgb(82 118 255 / 12%));
+  transform-origin: left;
+}
+.ventures-hero__line--one { top: 118px; left: 118px; width: 190px; transform: rotate(30deg); }
+.ventures-hero__line--two { top: 118px; right: 118px; width: 190px; transform: rotate(150deg); }
+.ventures-hero__line--three { bottom: 132px; left: 50%; width: 1px; height: 170px; }
+
+.ventures-introduction {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background: var(--primary-black);
+}
+.ventures-introduction__inner {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1.2fr) minmax(280px, 0.55fr);
+  align-items: end;
+  gap: 32px;
+  padding-block: 112px;
+}
+.ventures-introduction h2 { margin: 0; font-size: 58px; line-height: 1; }
+.ventures-introduction h2 span { display: block; color: var(--soft-white); font-weight: 400; }
+.ventures-introduction__inner > p:last-child { margin: 0 0 6px; color: var(--soft-white); font-size: 15px; line-height: 1.75; }
+
+.ventures-operating { border-top: 1px solid rgb(231 233 239 / 8%); background: var(--deep-black); }
+.ventures-operating__inner { padding-block: 112px 80px; }
+.ventures-operating__header { max-width: 820px; margin-bottom: 64px; }
+.ventures-operating__header h2 { margin: 0; font-size: 64px; line-height: 1; }
+.ventures-operating__header h2 span { color: var(--soft-white); font-weight: 400; }
+.ventures-operating__list { border-top: 1px solid var(--border-dark); }
+.ventures-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+  gap: 72px;
+  align-items: center;
+  min-height: 620px;
+  padding-block: 64px;
+  border-bottom: 1px solid var(--border-dark);
+}
+.ventures-feature[data-reverse="true"] { grid-template-columns: minmax(320px, 0.88fr) minmax(0, 1.12fr); }
+.ventures-feature[data-reverse="true"] .ventures-feature__visual { grid-column: 2; }
+.ventures-feature[data-reverse="true"] .ventures-feature__copy { grid-row: 1; grid-column: 1; }
+.ventures-feature__visual {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 10%);
+  background: var(--surface-dark);
+  box-shadow: 0 40px 100px rgb(0 0 0 / 24%);
+}
+.ventures-feature__visual > img { object-fit: cover; object-position: 50% 12%; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ventures-feature:hover .ventures-feature__visual > img { transform: scale(1.018); }
+.ventures-feature__logo {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  bottom: 18px;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid rgb(231 233 239 / 14%);
+  background: rgb(5 6 9 / 92%);
+}
+.ventures-feature__logo img { object-fit: contain; padding: 7px; }
+.ventures-feature__meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted-blue); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ventures-feature__status { display: inline-flex; align-items: center; gap: 8px; color: var(--soft-white); }
+.ventures-feature__status i { width: 7px; height: 7px; background: var(--bright-cobalt); transform: rotate(45deg); }
+.ventures-feature__category { margin: 48px 0 10px; color: var(--muted-blue); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ventures-feature__copy h3 { max-width: 520px; margin: 0; font-size: 46px; line-height: 1; }
+.ventures-feature__description { max-width: 530px; margin: 22px 0 0; color: var(--soft-white); font-size: 16px; line-height: 1.7; }
+.ventures-feature__copy ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--border-dark); list-style: none; }
+.ventures-feature__copy li { position: relative; padding-left: 14px; color: var(--soft-white); font-size: 12px; line-height: 1.5; }
+.ventures-feature__copy li::before { position: absolute; top: 7px; left: 0; width: 5px; height: 5px; background: var(--cobalt-blue); content: ""; transform: rotate(45deg); }
+.ventures-feature__copy > a { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; color: var(--pure-white); font-size: 13px; font-weight: 700; }
+.ventures-feature__copy > a:hover { color: var(--bright-cobalt); }
+
+.ventures-development {
+  border-top: 1px solid rgb(231 233 239 / 8%);
+  background:
+    linear-gradient(145deg, rgb(49 91 255 / 6%), transparent 38%),
+    var(--primary-black);
+}
+.ventures-development__inner { padding-block: 112px; }
+.ventures-development__inner > header { max-width: 920px; margin-bottom: 64px; }
+.ventures-development__inner > header h2 { margin: 0; font-size: 64px; line-height: 1; }
+.ventures-development__inner > header h2 span { color: var(--soft-white); font-weight: 400; }
+.ventures-development article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); min-height: 540px; border: 1px solid var(--border-dark); }
+.ventures-development__visual { position: relative; min-height: 540px; overflow: hidden; border-right: 1px solid var(--border-dark); }
+.ventures-development__visual > img { object-fit: cover; object-position: 50% 10%; }
+.ventures-development__logo { position: absolute; z-index: 3; right: 18px; bottom: 18px; width: 76px; height: 76px; border: 1px solid rgb(231 233 239 / 14%); background: rgb(5 6 9 / 92%); }
+.ventures-development__logo img { object-fit: contain; padding: 8px; }
+.ventures-development__copy { display: flex; justify-content: center; flex-direction: column; padding: 48px; }
+.ventures-development__status { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 54px; color: var(--soft-white); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ventures-development__status i { width: 8px; height: 8px; border: 1px solid var(--bright-cobalt); transform: rotate(45deg); }
+.ventures-development__copy > p { margin: 0 0 10px; color: var(--muted-blue); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ventures-development__copy h3 { margin: 0; font-size: 38px; line-height: 1.05; }
+.ventures-development__copy > span { display: block; margin-top: 18px; color: var(--soft-white); font-size: 15px; line-height: 1.7; }
+.ventures-development__copy a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--pure-white); font-size: 13px; font-weight: 700; }
+
+.ventures-upcoming { border-top: 1px solid rgb(231 233 239 / 8%); background: var(--deep-black); }
+.ventures-upcoming__inner { padding-block: 112px; }
+.ventures-upcoming__inner > header { margin-bottom: 64px; }
+.ventures-upcoming__inner > header h2 { margin: 0; font-size: 64px; line-height: 1; }
+.ventures-upcoming__inner > header h2 span { color: var(--soft-white); font-weight: 400; }
+.ventures-upcoming__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border-dark); border-left: 1px solid var(--border-dark); }
+.ventures-upcoming__list article { position: relative; min-height: 390px; overflow: hidden; padding: 28px; border-right: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
+.ventures-upcoming__meta { display: flex; justify-content: space-between; color: var(--muted-blue); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.ventures-upcoming__list article > p { margin: 82px 0 10px; color: var(--muted-blue); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.ventures-upcoming__list h3 { max-width: 300px; margin: 0 0 16px; font-size: 30px; line-height: 1.1; }
+.ventures-upcoming__list article > span { display: block; max-width: 300px; color: var(--soft-white); font-size: 14px; line-height: 1.65; }
+.ventures-upcoming__mark { position: absolute; right: -28px; bottom: -28px; width: 120px; height: 120px; border: 1px solid rgb(130 150 217 / 18%); transform: rotate(45deg); }
+.ventures-upcoming__mark i { position: absolute; inset: 22px; border: 1px solid rgb(82 118 255 / 24%); }
+
+.ventures-philosophy { border-top: 1px solid rgb(231 233 239 / 8%); background: var(--primary-black); }
+.ventures-philosophy__inner { display: grid; grid-template-columns: 160px minmax(0, 1.1fr) minmax(300px, 0.75fr); align-items: end; gap: 48px; padding-block: 112px; }
+.ventures-philosophy h2 { margin: 0; font-size: 58px; line-height: 1; }
+.ventures-philosophy h2 span { display: block; color: var(--bright-cobalt); font-weight: 400; }
+.ventures-philosophy__inner > div p { margin: 0 0 16px; color: var(--soft-white); font-size: 15px; line-height: 1.75; }
+
+.ventures-closing { overflow: hidden; border-top: 1px solid rgb(231 233 239 / 8%); background: linear-gradient(135deg, rgb(49 91 255 / 9%), transparent 48%), var(--deep-black); }
+.ventures-closing__inner { position: relative; min-height: 520px; padding-block: 112px; }
+.ventures-closing h2 { max-width: 980px; margin: 0; font-size: 76px; line-height: 0.98; }
+.ventures-closing h2 span { color: var(--bright-cobalt); }
+.ventures-closing__actions { display: flex; align-items: center; gap: 28px; margin-top: 38px; }
+.ventures-closing__primary,
+.ventures-closing__secondary { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.ventures-closing__primary { padding-inline: 22px; background: var(--cobalt-blue); }
+.ventures-closing__primary:hover { background: var(--bright-cobalt); }
+.ventures-closing__secondary { color: var(--soft-white); }
+.ventures-closing__secondary:hover { color: var(--bright-cobalt); }
+
+@media (max-width: 1100px) {
+  .ventures-hero { grid-template-columns: minmax(0, 1fr) 390px; }
+  .ventures-hero h1 { font-size: 68px; }
+  .ventures-introduction__inner { grid-template-columns: 140px minmax(0, 1fr) minmax(240px, 0.55fr); }
+  .ventures-feature__copy h3 { font-size: 40px; }
+}
+
+@media (max-width: 900px) {
+  .ventures-hero { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-block: 64px; }
+  .ventures-hero h1 { font-size: 60px; }
+  .ventures-hero__network { width: 100%; height: 440px; }
+  .ventures-introduction__inner { grid-template-columns: minmax(0, 1fr); padding-block: 88px; }
+  .ventures-introduction h2 { font-size: 48px; }
+  .ventures-operating__inner,
+  .ventures-development__inner,
+  .ventures-upcoming__inner,
+  .ventures-philosophy__inner { padding-block: 88px; }
+  .ventures-operating__header h2,
+  .ventures-development__inner > header h2,
+  .ventures-upcoming__inner > header h2 { font-size: 48px; }
+  .ventures-feature,
+  .ventures-feature[data-reverse="true"] { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .ventures-feature[data-reverse="true"] .ventures-feature__visual { grid-column: 1; }
+  .ventures-feature[data-reverse="true"] .ventures-feature__copy { grid-row: auto; grid-column: 1; }
+  .ventures-feature__visual { height: 420px; }
+  .ventures-development article { grid-template-columns: minmax(0, 1fr); }
+  .ventures-development__visual { min-height: 430px; border-right: 0; border-bottom: 1px solid var(--border-dark); }
+  .ventures-upcoming__list { grid-template-columns: minmax(0, 1fr); }
+  .ventures-upcoming__list article { min-height: 280px; }
+  .ventures-upcoming__list article > p { margin-top: 56px; }
+  .ventures-philosophy__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .ventures-hero { gap: 44px; padding-block: 56px; }
+  .ventures-hero h1 { font-size: 44px; }
+  .ventures-hero__copy > p:last-child { font-size: 16px; }
+  .ventures-hero__network { height: 360px; }
+  .ventures-hero__hub { width: 120px; height: 120px; }
+  .ventures-hero__node { width: 76px; height: 76px; }
+  .ventures-hero__node--library { top: 28px; left: 22px; }
+  .ventures-hero__node--journal { top: 36px; right: 18px; }
+  .ventures-hero__node--cover { bottom: 22px; }
+  .ventures-introduction__inner,
+  .ventures-operating__inner,
+  .ventures-development__inner,
+  .ventures-upcoming__inner,
+  .ventures-philosophy__inner { padding-block: 72px; }
+  .ventures-introduction h2,
+  .ventures-operating__header h2,
+  .ventures-development__inner > header h2,
+  .ventures-upcoming__inner > header h2,
+  .ventures-philosophy h2 { font-size: 40px; }
+  .ventures-feature { min-height: 0; padding-block: 48px; }
+  .ventures-feature__visual { height: 280px; }
+  .ventures-feature__category { margin-top: 36px; }
+  .ventures-feature__copy h3 { font-size: 34px; }
+  .ventures-feature__copy ul { grid-template-columns: minmax(0, 1fr); }
+  .ventures-development__visual { min-height: 300px; }
+  .ventures-development__copy { padding: 32px 24px; }
+  .ventures-development__copy h3 { font-size: 32px; }
+  .ventures-closing__inner { min-height: 520px; padding-block: 72px; }
+  .ventures-closing h2 { font-size: 44px; }
+  .ventures-closing__actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 380px) {
+  .ventures-hero h1,
+  .ventures-closing h2 { font-size: 40px; }
+}

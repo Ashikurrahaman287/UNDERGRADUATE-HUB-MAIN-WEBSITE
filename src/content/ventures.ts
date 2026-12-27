@@ -10,6 +10,8 @@ export const ventures: Venture[] = [
     status: "operating",
     website: "https://library.undergraduatehub.com/",
     image: "/Ventures/Library/library.undergraduatehub.com-2026-12-27-1245.webp",
+    logo: "/Ventures/Library/Logo.png",
+    facts: ["More than 1,200 books", "Rental: ৳30 / 30 days", "Annual membership: ৳99", "No PDF library"],
     displayOrder: 1,
   },
   {
@@ -21,6 +23,8 @@ export const ventures: Venture[] = [
     status: "operating",
     website: "https://journal.undergraduatehub.com/",
     image: "/Ventures/Journal/journal.undergraduatehub.com-2026-12-27-1246.webp",
+    logo: "/Ventures/Journal/Logo.png",
+    facts: ["Public visitors can read", "Verified active members can write and comment", "No paid subscriptions"],
     displayOrder: 2,
   },
   {
@@ -32,6 +36,8 @@ export const ventures: Venture[] = [
     status: "operating",
     website: "https://cover-gen.undergraduatehub.com/",
     image: "/Ventures/Cover-Studio/cover-gen.undergraduatehub.com-2026-12-27-1251.webp",
+    logo: "/Ventures/Cover-Studio/Logo.png",
+    facts: ["Live A4 preview", "PDF and high-resolution PNG export", "Bangla and English Unicode", "Group assignment support", "No account required"],
     displayOrder: 3,
   },
   {
@@ -43,6 +49,8 @@ export const ventures: Venture[] = [
     status: "in-development",
     website: "https://e-sports.undergraduatehub.com/",
     image: "/Ventures/E-Sports/e-sports.undergraduatehub.com-2026-12-27-1253.webp",
+    logo: "/Ventures/E-Sports/logo.png",
+    facts: ["Gaming and competitive entertainment", "Currently in development"],
     displayOrder: 4,
   },
   {
