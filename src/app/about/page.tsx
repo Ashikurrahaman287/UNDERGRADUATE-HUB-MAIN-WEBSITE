@@ -1,19 +1,36 @@
 import type { Metadata } from "next";
-import { RoutePlaceholder } from "@/components/ui/route-placeholder";
+import { AboutHero } from "@/components/sections/about-hero";
+import { AboutIntroduction } from "@/components/sections/about-introduction";
+import { AboutMissionVision } from "@/components/sections/about-mission-vision";
+import { AboutPhilosophy } from "@/components/sections/about-philosophy";
+import { AboutValues } from "@/components/sections/about-values";
+import { AboutFounders } from "@/components/sections/about-founders";
+import { AboutClosing } from "@/components/sections/about-closing";
+import { HomepageReveal } from "@/components/sections/homepage-reveal";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover the vision, philosophy, and approach behind Undergraduate HUB, an independent venture group.",
+    "Learn how Undergraduate HUB builds purpose-driven ventures across industries from its headquarters in Dhaka, Bangladesh.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Us | Undergraduate HUB",
+    description:
+      "Meet the independent venture group building businesses, platforms, and experiences for the next generation.",
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {
   return (
-    <RoutePlaceholder
-      description="An independent venture group building businesses, platforms, and experiences for the next generation."
-      eyebrow="About Undergraduate HUB"
-      title="Building Ventures With Purpose."
-    />
+    <>
+      <HomepageReveal><AboutHero /></HomepageReveal>
+      <HomepageReveal><AboutIntroduction /></HomepageReveal>
+      <HomepageReveal><AboutMissionVision /></HomepageReveal>
+      <HomepageReveal><AboutPhilosophy /></HomepageReveal>
+      <HomepageReveal><AboutValues /></HomepageReveal>
+      <HomepageReveal><AboutFounders /></HomepageReveal>
+      <HomepageReveal><AboutClosing /></HomepageReveal>
+    </>
   );
 }
