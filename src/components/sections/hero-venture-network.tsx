@@ -16,6 +16,16 @@ const venturePaths = [
   "M257 195 C306 254 394 254 443 195",
 ];
 
+const logoParticles = [
+  { x: 198, y: 258, r: 2.2 },
+  { x: 238, y: 214, r: 1.8 },
+  { x: 462, y: 220, r: 2 },
+  { x: 504, y: 266, r: 1.6 },
+  { x: 302, y: 472, r: 1.8 },
+  { x: 398, y: 466, r: 2.2 },
+  { x: 350, y: 188, r: 1.6 },
+];
+
 const networkNodes = [
   { x: 145, y: 315 },
   { x: 257, y: 195 },
@@ -83,18 +93,65 @@ export function HeroVentureNetwork() {
         ))}
       </g>
 
+      <g aria-hidden="true" className="hero-venture-network__particles">
+        {logoParticles.map((particle, index) => (
+          <motion.circle
+            animate={{ opacity: 0.78, scale: 1 }}
+            cx={particle.x}
+            cy={particle.y}
+            fill="#5276FF"
+            initial={{ opacity: 0, scale: 0.2 }}
+            key={`${particle.x}-${particle.y}`}
+            r={particle.r}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.42,
+              delay: prefersReducedMotion ? 0 : 0.32 + index * 0.06,
+              ease: "easeOut",
+            }}
+          />
+        ))}
+      </g>
+
       <g aria-hidden="true" className="hero-venture-network__nodes">
         {networkNodes.map((node, index) => (
-          <rect
+          <motion.rect
+            animate={{ opacity: 1, scale: 1 }}
             height={index === 2 || index === 6 ? 10 : 8}
+            initial={{ opacity: 0, scale: 0.2 }}
             key={`${node.x}-${node.y}`}
             transform={`rotate(45 ${node.x} ${node.y})`}
+            transition={{
+              duration: transitionDuration,
+              delay: prefersReducedMotion ? 0 : 0.18 + index * 0.07,
+              ease: "easeOut",
+            }}
             width={index === 2 || index === 6 ? 10 : 8}
             x={node.x - (index === 2 || index === 6 ? 5 : 4)}
             y={node.y - (index === 2 || index === 6 ? 5 : 4)}
           />
         ))}
       </g>
+
+      <motion.g
+        animate={{ opacity: 1, scale: 1 }}
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.82 }}
+        style={{ transformOrigin: "350px 310px" }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.9,
+          delay: prefersReducedMotion ? 0 : 0.38,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <image
+          height="190"
+          href="/images/brand/White UH Monogram Emblem.png"
+          preserveAspectRatio="xMidYMid meet"
+          width="190"
+          x="255"
+          y="215"
+        />
+      </motion.g>
 
       <g aria-hidden="true" className="hero-venture-network__labels">
         <text textAnchor="end" x="128" y="304">IDEAS</text>

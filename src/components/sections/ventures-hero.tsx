@@ -12,18 +12,25 @@ export function VenturesHero() {
       </section>
 
       <div className="ventures-hero__network" aria-label="Connected Undergraduate HUB portfolio">
-        <div className="ventures-hero__hub">
-          <span>UH</span>
+        <div className="ventures-hero__hub" aria-label="Undergraduate HUB portfolio" role="img">
+          <span className="ventures-hero__hub-logo" aria-hidden="true">
+            <Image
+              src="/images/brand/White UH Monogram Emblem.png"
+              alt=""
+              fill
+              sizes="110px"
+            />
+          </span>
           <small>Portfolio</small>
         </div>
         <div className="ventures-hero__node ventures-hero__node--library">
-          <Image src="/Ventures/Library/Logo.png" alt="Undergraduate HUB Library" fill sizes="90px" />
+          <Image src="/images/brand/White UH Monogram Emblem.png" alt="Undergraduate HUB Library connected venture" fill sizes="90px" />
         </div>
         <div className="ventures-hero__node ventures-hero__node--journal">
-          <Image src="/Ventures/Journal/Logo.png" alt="Undergraduate HUB Journal" fill sizes="90px" />
+          <Image src="/images/brand/White UH Monogram Emblem.png" alt="Undergraduate HUB Journal connected venture" fill sizes="90px" />
         </div>
         <div className="ventures-hero__node ventures-hero__node--cover">
-          <Image src="/Ventures/Cover-Studio/Logo.png" alt="UH Cover Studio" fill sizes="90px" />
+          <Image src="/images/brand/White UH Monogram Emblem.png" alt="UH Cover Studio connected venture" fill sizes="90px" />
         </div>
         <span className="ventures-hero__line ventures-hero__line--one" aria-hidden="true" />
         <span className="ventures-hero__line ventures-hero__line--two" aria-hidden="true" />

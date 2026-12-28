@@ -20,10 +20,16 @@ export function EcosystemSection() {
         </header>
 
         <div className="ecosystem-constellation">
-          <div className="ecosystem-constellation__center">
-            <span>UNDERGRADUATE</span>
-            <strong>HUB</strong>
-            <small>Connected ecosystem</small>
+          <div className="ecosystem-constellation__center" aria-label="Undergraduate HUB" role="img">
+            <span className="ecosystem-constellation__logo" aria-hidden="true">
+              <Image
+                src="/images/brand/White UH Monogram Emblem.png"
+                alt=""
+                fill
+                sizes="(max-width: 900px) 120px, 180px"
+                priority={false}
+              />
+            </span>
           </div>
 
           <div className="ecosystem-constellation__partners">
