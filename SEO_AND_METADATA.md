@@ -177,11 +177,11 @@ Requirements:
 
 Every important public page should support social sharing previews.
 
-Recommended default image:
+Implemented default image:
 
-`/images/og/undergraduate-hub-og.jpg`
+`/images/og/undergraduate-hub-og.png`
 
-Recommended dimensions:
+Required dimensions:
 
 `1200 × 630 pixels`
 
@@ -193,7 +193,9 @@ The default image should include:
 - Minimal premium design.
 - Appropriate contrast and spacing.
 
-Use page-specific images where they provide meaningful context.
+Use the same verified social preview across the six public routes unless a genuinely better approved page-specific image exists.
+
+Twitter/X uses a `summary_large_image` card with the same verified image. Do not add a fake creator handle.
 
 Do not generate broken or empty social image references.
 
@@ -305,6 +307,10 @@ Do not claim a more specific legal organization type without confirmation.
 ### WebSite
 
 Use a WebSite schema to identify the official website.
+
+The implemented Organization and WebSite schemas are server-rendered as one `@graph` JSON-LD block. The Organization uses only the confirmed name, URL, founding date, locality/country address, description, official logo, and approved public profile URLs. The WebSite references the Organization as its publisher.
+
+Do not add SearchAction without a verified public search feature.
 
 ### BreadcrumbList
 

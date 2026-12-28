@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { StructuredData } from "@/components/seo/structured-data";
+import {
+  siteDescription,
+  siteUrl,
+  socialImage,
+  socialImageUrl,
+} from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -11,23 +18,28 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://undergraduatehub.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Undergraduate HUB | Building What Comes Next",
     template: "%s | Undergraduate HUB",
   },
-  description:
-    "Undergraduate HUB is an independent venture group building businesses, platforms, and experiences for the next generation.",
+  description: siteDescription,
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
   openGraph: {
     type: "website",
     siteName: "Undergraduate HUB",
     title: "Undergraduate HUB | Building What Comes Next",
-    description:
-      "An independent venture group building businesses, platforms, and experiences for the next generation.",
-    url: "/",
+    description: siteDescription,
+    url: siteUrl,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Undergraduate HUB | Building What Comes Next",
+    description: siteDescription,
+    images: [socialImageUrl],
   },
 };
 
@@ -39,6 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
+        <StructuredData />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

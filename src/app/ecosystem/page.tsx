@@ -6,17 +6,19 @@ import { EcosystemModel } from "@/components/sections/ecosystem-model";
 import { EcosystemIndependence } from "@/components/sections/ecosystem-independence";
 import { EcosystemPageClosing } from "@/components/sections/ecosystem-page-closing";
 import { HomepageReveal } from "@/components/sections/homepage-reveal";
+import { socialImage } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Ecosystem",
   description:
     "Meet the independent organizations collaborating with Undergraduate HUB across technology, research, innovation, and investment.",
-  alternates: { canonical: "/ecosystem" },
+  alternates: { canonical: "https://undergraduatehub.com/ecosystem" },
   openGraph: {
     title: "Our Ecosystem | Undergraduate HUB",
     description:
       "Independent organizations connected by a shared ambition to build sustainable ventures.",
-    url: "/ecosystem",
+    url: "https://undergraduatehub.com/ecosystem",
+    images: [socialImage],
   },
 };
 
