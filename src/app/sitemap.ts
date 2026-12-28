@@ -1,29 +1,30 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://undergraduatehub.com",
+      url: siteUrl,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: "https://undergraduatehub.com/about",
+      url: `${siteUrl}/about`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: "https://undergraduatehub.com/ventures",
+      url: `${siteUrl}/ventures`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: "https://undergraduatehub.com/ecosystem",
+      url: `${siteUrl}/ecosystem`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: "https://undergraduatehub.com/contact",
+      url: `${siteUrl}/contact`,
       changeFrequency: "yearly",
       priority: 0.7,
     },

@@ -7,19 +7,26 @@ import { VenturesUpcoming } from "@/components/sections/ventures-upcoming";
 import { VenturesPhilosophy } from "@/components/sections/ventures-philosophy";
 import { VenturesClosing } from "@/components/sections/ventures-closing";
 import { HomepageReveal } from "@/components/sections/homepage-reveal";
-import { socialImage } from "@/lib/site";
+import { siteUrl, socialImage, socialImageUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Ventures",
   description:
     "Explore the operating, developing, and planned ventures within the Undergraduate HUB portfolio.",
-  alternates: { canonical: "https://undergraduatehub.com/ventures" },
+  alternates: { canonical: `${siteUrl}/ventures` },
   openGraph: {
     title: "Our Ventures | Undergraduate HUB",
     description:
       "Operating platforms, developing initiatives, and planned ventures from Undergraduate HUB.",
-    url: "https://undergraduatehub.com/ventures",
+    url: `${siteUrl}/ventures`,
     images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Our Ventures | Undergraduate HUB",
+    description:
+      "Operating platforms, developing initiatives, and planned ventures from Undergraduate HUB.",
+    images: [socialImageUrl],
   },
 };
 

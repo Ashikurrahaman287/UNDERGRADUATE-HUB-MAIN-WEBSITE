@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { futureInitiatives } from "@/content/future";
 
 export function RoadAheadSection() {
   return (
@@ -19,17 +18,33 @@ export function RoadAheadSection() {
         </header>
 
         <div className="road-ahead-section__initiatives">
-          {futureInitiatives.map((initiative, index) => (
-            <article key={initiative.id}>
-              <div className="road-ahead-section__meta">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span>Planned 2027</span>
-              </div>
-              <p>{initiative.category}</p>
-              <h3>{initiative.name}</h3>
-              <span>{initiative.description}</span>
-            </article>
-          ))}
+          <article>
+            <div className="road-ahead-section__meta">
+              <span>01</span>
+              <span>Discover</span>
+            </div>
+            <p>Opportunity</p>
+            <h3>Find the real need.</h3>
+            <span>Explore practical problems, useful gaps, and opportunities grounded in real demand.</span>
+          </article>
+          <article>
+            <div className="road-ahead-section__meta">
+              <span>02</span>
+              <span>Validate</span>
+            </div>
+            <p>Direction</p>
+            <h3>Test the strongest path.</h3>
+            <span>Research assumptions and examine feasibility before meaningful resources are committed.</span>
+          </article>
+          <article>
+            <div className="road-ahead-section__meta">
+              <span>03</span>
+              <span>Develop</span>
+            </div>
+            <p>Execution</p>
+            <h3>Build only what can endure.</h3>
+            <span>Turn a validated direction into a disciplined venture with clear operations and purposeful growth.</span>
+          </article>
         </div>
 
         <div className="road-ahead-section__closing">

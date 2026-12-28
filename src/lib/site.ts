@@ -1,4 +1,4 @@
-export const siteUrl = "https://undergraduatehub.com";
+export const siteUrl = "https://www.undergraduatehub.com";
 
 export const siteDescription =
   "An independent venture group building businesses, platforms and experiences for the next generation.";
