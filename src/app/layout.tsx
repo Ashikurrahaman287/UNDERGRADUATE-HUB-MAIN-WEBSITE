@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PageTransition } from "@/components/motion/page-transition";
 import { StructuredData } from "@/components/seo/structured-data";
 import {
   siteDescription,
@@ -57,7 +58,7 @@ export default function RootLayout({
         </a>
         <div className="site-frame">
           <SiteHeader />
-          {children}
+          <PageTransition>{children}</PageTransition>
           <SiteFooter />
         </div>
       </body>

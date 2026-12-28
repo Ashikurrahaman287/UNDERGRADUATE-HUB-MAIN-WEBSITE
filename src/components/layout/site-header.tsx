@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { MotionConfig, motion } from "framer-motion";
 import { mainNavigation } from "@/content/navigation";
 
 export function SiteHeader() {
@@ -69,6 +70,7 @@ export function SiteHeader() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
+    <MotionConfig reducedMotion="user">
     <header className="site-header">
       <div className="site-header__inner page-container">
         <Link
@@ -113,12 +115,17 @@ export function SiteHeader() {
         </button>
       </div>
 
-      <div
+      <motion.div
+        animate={menuOpen
+          ? { opacity: 1, y: 0 }
+          : { opacity: 0, y: -8 }}
         aria-hidden={!menuOpen}
         className="mobile-navigation-shell"
         data-open={menuOpen}
         id="mobile-navigation"
+        initial={false}
         ref={panelRef}
+        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
       >
         <nav aria-label="Mobile navigation" className="mobile-navigation page-container">
           {mainNavigation.map((item, index) => {
@@ -139,7 +146,8 @@ export function SiteHeader() {
             );
           })}
         </nav>
-      </div>
+      </motion.div>
     </header>
+    </MotionConfig>
   );
 }

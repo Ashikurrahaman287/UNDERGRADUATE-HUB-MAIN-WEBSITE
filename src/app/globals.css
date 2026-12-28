@@ -12,6 +12,12 @@
   --bright-cobalt: #5276ff;
   --muted-blue: #8296d9;
   --border-dark: #252936;
+  --border-subtle: rgb(231 233 239 / 10%);
+  --shadow-premium: 0 28px 80px rgb(0 0 0 / 32%);
+  --shadow-cobalt: 0 18px 48px rgb(49 91 255 / 14%);
+  --motion-fast: 160ms;
+  --motion-reveal: 480ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --page-width: 1320px;
 }
 
@@ -41,8 +47,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 84% 4%, rgb(49 91 255 / 11%), transparent 38%),
-    linear-gradient(180deg, var(--deep-black), var(--primary-black) 32rem);
+    radial-gradient(ellipse at 82% 6%, rgb(49 91 255 / 9%), transparent 34%),
+    linear-gradient(180deg, var(--deep-black), var(--primary-black) 40rem);
   color: var(--pure-white);
   font-family: var(--font-manrope), sans-serif;
   font-size: 16px;
@@ -2343,7 +2349,12 @@ a:focus-visible {
 }
 
 /* Task 11: full homepage visual transformation */
+ .page-transition {
+  min-width: 0;
+}
+
 .homepage-reveal {
+  position: relative;
   overflow: clip;
 }
 
@@ -3092,12 +3103,98 @@ body {
   }
 }
 
+/* Task 21: premium interaction and motion conventions */
+.button-primary,
+.homepage-hero__primary,
+.ventures-closing__primary,
+.ecosystem-page-closing__primary,
+.insights-closing__primary,
+.contact-closing__primary {
+  box-shadow: 0 12px 34px rgb(49 91 255 / 10%);
+  transition:
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.button-primary:hover,
+.homepage-hero__primary:hover,
+.ventures-closing__primary:hover,
+.ecosystem-page-closing__primary:hover,
+.insights-closing__primary:hover,
+.contact-closing__primary:hover {
+  box-shadow: var(--shadow-cobalt);
+  transform: translateY(-2px);
+}
+
+.ventures-feature,
+.ecosystem-organization,
+.venture-showcase__item,
+.ecosystem-partner {
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.ventures-feature__visual,
+.ecosystem-organization__mark,
+.venture-showcase__visual,
+.ecosystem-partner {
+  box-shadow: 0 18px 48px rgb(0 0 0 / 18%);
+}
+
+.ventures-feature:hover .ventures-feature__visual,
+.ecosystem-organization:hover .ecosystem-organization__mark,
+.venture-showcase__item:hover,
+.ecosystem-partner:hover {
+  border-color: rgb(82 118 255 / 32%);
+}
+
+.primary-navigation a,
+.site-footer__group a,
+.site-footer__bottom a,
+.homepage-hero__secondary,
+.section-text-link,
+.ventures-feature__copy > a,
+.ecosystem-organization__copy a,
+.ventures-closing__secondary,
+.ecosystem-page-closing__secondary {
+  transition:
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.page-transition,
+.homepage-reveal {
+  will-change: opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .page-transition,
+  .homepage-reveal {
+    will-change: auto;
+  }
+
+  .button-primary:hover,
+  .homepage-hero__primary:hover,
+  .ventures-closing__primary:hover,
+  .ecosystem-page-closing__primary:hover,
+  .insights-closing__primary:hover,
+  .contact-closing__primary:hover,
+  .road-ahead-section__initiatives article:hover,
+  .ventures-feature:hover .ventures-feature__visual > img {
+    transform: none;
   }
 }
 

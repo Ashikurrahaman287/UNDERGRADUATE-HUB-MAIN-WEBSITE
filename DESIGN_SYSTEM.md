@@ -498,6 +498,40 @@ Use smooth transitions for menu opening, closing, and active states.
 - Keep mobile animations lightweight.
 - Ensure keyboard and touch interactions work without hover.
 
+## 10.5 Task 21 Implementation Tokens
+
+The shared implementation centralizes these conventions:
+
+- Reveal duration: 480ms.
+- Page transition duration: 280ms.
+- Fast interaction duration: 160ms.
+- Reveal movement: 12px or less.
+- Page movement: 4px or less.
+- Shared easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- Stagger interval: 60ms for grouped items, with no long sequence chains.
+- Page and section transitions animate opacity and transform only.
+- Content begins visibly rendered and reaches full opacity while entering the viewport.
+- Scroll reveals occur once and never make essential content dependent on JavaScript.
+
+### Dark-Surface Refinement
+
+- Use `#050609` for deep page foundations and `#08090D` for primary surfaces.
+- Use `#11141C` for elevated, editorial, and featured surfaces.
+- Use `#252936` for low-contrast structural borders.
+- Use `#315BFF` and `#5276FF` only for actionable accents and focused highlights.
+- Use controlled cobalt shadows, never continuous glow or background animation.
+- Preserve black and navy contrast across all routes; do not introduce full light-theme sections.
+
+### Reduced Motion
+
+When `prefers-reduced-motion: reduce` is active:
+
+- Framer Motion movement and stagger are removed.
+- CSS transitions are effectively instantaneous.
+- Decorative scaling and hover lifts are disabled.
+- Smooth scrolling is disabled.
+- Essential content remains visible and usable.
+
 ---
 
 # 11. Image & Visual Asset Guidelines
