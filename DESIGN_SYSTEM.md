@@ -513,6 +513,14 @@ The shared implementation centralizes these conventions:
 - Content begins visibly rendered and reaches full opacity while entering the viewport.
 - Scroll reveals occur once and never make essential content dependent on JavaScript.
 
+### Header and Footer Profile Patterns
+
+- The global header uses `public/images/brand/White UH Monogram Emblem.png`, preserved at its original 1254×1254 square artwork without recoloring, cropping, stretching, or brand effects.
+- The header logo is paired with the existing Undergraduate HUB name and remains a link to `/` with the accessible name `Undergraduate HUB home`.
+- Footer company profiles use clear text labels when a platform brand icon is not available from an approved installed icon package.
+- External profile links open in a new tab with `rel="noopener noreferrer"` and retain visible keyboard focus.
+- Mobile footer profile labels wrap into a two-column layout at narrow widths and remain touch-readable.
+
 ### Dark-Surface Refinement
 
 - Use `#050609` for deep page foundations and `#08090D` for primary surfaces.

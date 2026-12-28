@@ -12,6 +12,15 @@ const developingVentures = [
   { name: "Undergraduate HUB E-Sports", href: "https://e-sports.undergraduatehub.com/" },
 ];
 
+const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com/undergraduate.hub" },
+  { name: "Instagram", href: "https://www.instagram.com/undergraduatehub_com" },
+  { name: "X", href: "https://x.com/undergra_hub" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/undergraduate-hub/posts/" },
+  { name: "Crunchbase", href: "https://www.crunchbase.com/organization/undergraduatehub" },
+  { name: "Brandfetch", href: "https://brandfetch.com/undergraduatehub.com" },
+];
+
 const ecosystemPartners = [
   { name: "SPUDBLOCKS", href: "https://spudblocks.com/" },
   { name: "SAGA LAB", href: "https://saga-lab.spudblocks.com/" },
@@ -76,6 +85,21 @@ export function SiteFooter() {
               target="_blank"
             >
               {partner.name}
+              <ArrowUpRight aria-hidden="true" size={12} />
+            </a>
+          ))}
+        </nav>
+
+        <nav aria-label="Follow Undergraduate HUB" className="site-footer__group site-footer__social">
+          <p className="site-footer__heading">Follow Undergraduate HUB</p>
+          {socialLinks.map((social) => (
+            <a
+              href={social.href}
+              key={social.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {social.name}
               <ArrowUpRight aria-hidden="true" size={12} />
             </a>
           ))}

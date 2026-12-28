@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -79,8 +80,19 @@ export function SiteHeader() {
           href="/"
           onClick={closeMenu}
         >
-          <span className="brand-lockup__name">UNDERGRADUATE HUB</span>
-          <span className="brand-lockup__descriptor">Independent venture group</span>
+          <span className="brand-lockup__mark" aria-hidden="true">
+            <Image
+              src="/images/brand/White UH Monogram Emblem.png"
+              alt=""
+              fill
+              sizes="36px"
+              priority
+            />
+          </span>
+          <span className="brand-lockup__copy">
+            <span className="brand-lockup__name">UNDERGRADUATE HUB</span>
+            <span className="brand-lockup__descriptor">Independent venture group</span>
+          </span>
         </Link>
 
         <nav aria-label="Primary navigation" className="primary-navigation">
