@@ -106,7 +106,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="site-footer__bottom">
-          <span>© 2026 Undergraduate HUB</span>
+          <span>© 2027 Undergraduate HUB</span>
           <Link href="/">Building What Comes Next.</Link>
         </div>
       </div>
